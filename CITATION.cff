@@ -1,0 +1,4 @@
+cff-version: 1.2.0
+message: "If you use this software, cite the EfficientRAG paper and this project after the author adds the preferred citation."
+title: "EfficientRAG Dynamic Top-K"
+type: software
