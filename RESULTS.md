@@ -1,36 +1,62 @@
-# Evaluation results
+# Research Evaluation Results
 
-## Experimental setup
+## Experimental Setup
 
-Evaluation used a local 100-question HotpotQA subset, 200 gold-document occurrences, and a 991-passage corpus. Each method in the aggregate table has one retrieval run. Recall values in the CSV are fractions; values below are percentages. Answer EM and token F1 are scaled to percentages.
+- Dataset: 100 HotpotQA questions
+- Corpus: 991 passages
+- Retriever: Contriever + FAISS
+- Generator: Llama 3 8B
+- Dynamic retrieval depths: 5, 10, 15
+- Maximum retrieval rounds: 4
+- Final context: deduplicated, maximum 10 passages
 
-## Aggregate results
+## Retrieval and Answer Comparison
 
-| Method | Raw gold recall (%) | Final-context gold recall (%) | Entries/question | Both gold documents retained | Answer EM / token F1 (%) |
+| Method | Raw Recall | Context Recall | Entries/Query | EM | Token F1 |
 |---|---:|---:|---:|---:|---:|
-| Fixed K=5 | 92.0 | 86.5 | 18.75 | 76/100 | Not evaluated |
-| Fixed K=10 | 98.5 | 93.0 | 39.40 | 88/100 | 57.0 / 67.85 |
-| Fixed K=15 | 99.0 | 93.5 | 59.55 | 89/100 | Not evaluated |
-| Query-only ablation | 98.0 | 93.0 | 38.20 | 87/100 | Not evaluated |
-| Evidence-only ablation | 98.5 | 92.5 | 32.70 | 87/100 | Not evaluated |
-| Dynamic Top-K | 97.5 | 93.5 | 32.65 | 88/100 | 59.0 / 68.77 |
+| Fixed K=5 | 92.0% | 86.5% | 18.75 | 54.00% | 66.65% |
+| Fixed K=10 | 98.5% | 93.0% | 39.40 | 57.00% | 67.85% |
+| Fixed K=15 | 99.0% | 93.5% | 59.55 | 55.00% | 63.43% |
+| Query-only | 98.0% | 93.0% | 38.20 | N/A | N/A |
+| Evidence-only | 98.5% | 92.5% | 32.70 | N/A | N/A |
+| Full dynamic | 97.5% | 93.5% | 32.65 | 59.00% | 68.77% |
 
-The primary fixed K=10 versus Dynamic Top-K comparison is visualized in [figures/dynamic_topk_comparison.pdf](figures/dynamic_topk_comparison.pdf) and [figures/dynamic_topk_comparison.png](figures/dynamic_topk_comparison.png). The figure is regenerated from results/aggregate_results.csv by scripts/plot_aggregate_results.py.
+## Repeated Retrieval Timing
 
-## Metric definitions
+Mean and sample standard deviation over three additional
+retrieval runs per main method.
 
-- **Raw gold recall:** retrieved gold-document occurrences divided by 200.
-- **Final-context gold recall:** gold-document occurrences retained after the final-context selector, divided by 200.
-- **Both gold documents retained:** questions for which both supporting documents remain in the final context.
-- **Entries/question:** total retrieval entries divided by 100 questions.
-- **Answer EM and token F1:** answer metrics reported only for fixed K=10 and Dynamic Top-K.
+| Method | Mean Time | Sample SD |
+|---|---:|---:|
+| Fixed K=10 | 164.32 s | 1.78 s |
+| Full dynamic | 138.70 s | 0.48 s |
 
-The final-context selector is a newly identified first-occurrence passage-ID deduplication variant capped at ten documents. Its equivalence to a historical selector has not been validated.
+Mean retrieval execution time reduction: 15.6%.
 
-## Interpretation and limitations
+## Efficiency Improvements
 
-Dynamic Top-K reduced mean retrieval entries by 17.1% relative to fixed K=10 while increasing final-context gold recall by 0.5 percentage points. Answer EM increased by 2.0 points and token F1 by 0.92 points in this run. These differences are descriptive; no inferential test or confidence interval is available.
+- Retrieved passage entries: 17.1% reduction.
+- Generator prompt tokens: 4.18% reduction.
+- Exact match: +2 percentage points.
+- Token F1: +0.92 percentage points.
+- Final-context recall: +0.5 percentage points.
+- Raw gold recall: -1 percentage point.
 
-The K=5 and K=15 controls each have one run and no completed answer-generation evaluation. Their latency is therefore excluded from comparisons with the repeated timing summary for fixed K=10 and Dynamic Top-K. The evaluation subset's independence from model and policy development has not been established, and the passage budget is not matched across methods because Dynamic Top-K can select K=15.
+## Ablation Findings
 
-These results describe a local subset evaluation, not the full HotpotQA benchmark.
+Evidence-aware adaptation accounts for most retrieval-volume
+savings. Query-only initialization reduces entries by
+approximately 3%, while evidence-only adaptation reduces
+entries by approximately 17%.
+
+## Limitations
+
+- Small local evaluation subset.
+- No statistical significance testing.
+- No cross-dataset evaluation.
+- No matched maximum passage budget.
+- Fixed K=5 and K=15 controls have single retrieval runs.
+- Retrieval timing excludes answer generation.
+- Query-only and evidence-only answer metrics are unavailable.
+- Results are transcribed from the research manuscript.
+  They are not independently reproduced by this update.

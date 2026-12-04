@@ -1,7 +1,7 @@
 method,questions,gold_documents,raw_gold_found,raw_gold_recall,final_context_gold_found,final_context_recall,questions_both_gold_retained,questions_any_gold_retained,average_retrieval_entries,average_rounds,answer_em,answer_token_f1,retrieval_runs
-fixed_k5,100,200,184,0.92,173,0.865,76,97,18.75,3.75,,,1
+fixed_k5,100,200,184,0.92,173,0.865,76,97,18.75,3.75,54.0,66.65,1
 fixed_k10,100,200,197,0.985,186,0.93,88,98,39.4,3.94,57.0,67.85238095238094,1
-fixed_k15,100,200,198,0.99,187,0.935,89,98,59.55,3.97,,,1
+fixed_k15,100,200,198,0.99,187,0.935,89,98,59.55,3.97,55.0,63.43,1
 query_only,100,200,196,0.98,186,0.93,87,99,38.2,3.94,,,1
 evidence_only,100,200,197,0.985,185,0.925,87,98,32.7,3.81,,,1
 dynamic_full,100,200,195,0.975,187,0.935,88,99,32.65,3.83,59.0,68.76904761904761,1

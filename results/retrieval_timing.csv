@@ -1,0 +1,3 @@
+method,repeated_runs,mean_seconds,sample_sd_seconds
+fixed_k10,3,164.32,1.78
+dynamic_full,3,138.70,0.48

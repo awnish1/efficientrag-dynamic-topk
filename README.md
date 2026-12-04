@@ -49,3 +49,29 @@ The evaluation uses a local 100-question subset and does not establish statistic
 ## License
 
 No license is assigned in this snapshot pending authorship and provenance review. See [LICENSING.md](LICENSING.md).
+
+
+## Research Results
+
+Evaluated on 100 HotpotQA questions over 991 passages.
+
+| Metric | Fixed K=10 | Dynamic Top-K |
+|---|---:|---:|
+| Retrieved entries/query | 39.40 | 32.65 |
+| Retrieval time | 164.32 s | 138.70 s |
+| Exact Match | 57.00% | 59.00% |
+| Token F1 | 67.85% | 68.77% |
+| Final-context recall | 93.00% | 93.50% |
+| Raw gold recall | 98.50% | 97.50% |
+
+- **17.1% fewer retrieved passage entries**
+- **15.6% lower mean retrieval execution time**
+- **4.18% fewer generator prompt tokens**
+
+Retrieval timing is averaged over three repeated runs per
+main method. It excludes model loading and answer generation.
+
+These are local evaluation results, not a full HotpotQA
+benchmark or statistically established accuracy gains.
+
+See [Detailed Results](RESULTS.md).
