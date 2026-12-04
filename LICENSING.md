@@ -1,3 +1,5 @@
-# Licensing review required before public release
+# Licensing and provenance
 
-The earlier Dynamic Top-K package archive carries a Microsoft MIT copyright notice that does not clearly identify the authorship of this project. This snapshot deliberately omits that ambiguous license. The upstream EfficientRAG source is separately licensed and is not vendored here. Before publishing, identify which files are original, retain required upstream attribution, and select a license that you are authorized to apply. Until then, GitHub will treat this repository as having no explicit license.
+This repository has no LICENSE file. The prior package archive contained a Microsoft MIT copyright notice that did not establish authorship of the Dynamic Top-K work; that notice is not included here.
+
+The upstream EfficientRAG source is not vendored in this repository. Before redistributing code or making licensing claims, verify ownership and provenance for each component, retain required upstream attribution, and select a license the project authors are authorized to apply. This repository does not grant rights to upstream code, datasets, checkpoints, or other external resources.

@@ -1,4 +1,9 @@
 cff-version: 1.2.0
-message: "If you use this software, cite the EfficientRAG paper and this project after the author adds the preferred citation."
-title: "EfficientRAG Dynamic Top-K"
+message: "If this software contributes to published work, cite the project and the upstream EfficientRAG work."
+title: "Query-Adaptive EfficientRAG: Dynamic Top-K Retrieval"
 type: software
+authors:
+  - family-names: Kumar
+    given-names: Awnish
+    affiliation: "Indian Institute of Information Technology Vadodara"
+repository-code: "https://github.com/awnish1/efficientrag-dynamic-topk"

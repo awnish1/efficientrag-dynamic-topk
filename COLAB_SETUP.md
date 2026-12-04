@@ -1,11 +1,20 @@
-# Colab setup checklist
+# Colab integration protocol
 
-This code assumes a working Colab environment containing a compatible EfficientRAG checkout, the corpus, FAISS index and metadata, evaluation set, Labeler and Filter checkpoints, and their dependencies. Those resources are intentionally not included in this repository.
+## Required resources
 
-Before running, define notebook variables for the workspace paths and construct the runner command from the actual environment. Use `prepare_copy.py` with the actual checkout and a new destination directory. The script validates known source anchors and refuses an unrecognized/already-modified integration rather than guessing.
+The runtime must provide a compatible EfficientRAG checkout, corpus, FAISS index and metadata, evaluation questions, Labeler and Filter checkpoints, and the dependencies used by that checkout. These resources are not distributed here.
 
-For every comparison, require matching corpus/evaluation/checkpoint/source/package hashes and question order. Start with a small smoke subset and a new output directory. Only proceed to 100 questions after the checks pass. Never overwrite a saved baseline or checkpoint.
+## Integration
 
-The included fixed-depth helper is intended to run after the existing Colab notebook has defined `RUNS`, `COMMON`, `PACKAGE`, and `ISOLATED`. It verifies manifests and writes to a fresh timestamped directory under `RUNS`.
+1. Record and compare hashes for the source, corpus, index, questions, checkpoints, and package versions.
+2. Use prepare_copy.py to integrate into a new isolated source directory. Integration is rejected when the expected source anchors do not match.
+3. Run a small smoke subset and inspect its manifest and output before starting the 100-question evaluation.
+4. Write each run to a new output directory. Preserve saved baselines and checkpoints.
 
-Do not publish model weights, private Drive paths, raw answer traces, or credentials.
+The fixed-depth control helper expects the notebook variables RUNS, COMMON, PACKAGE, and ISOLATED. It validates run manifests and writes timestamped outputs under RUNS.
+
+## Comparison requirements
+
+Use identical questions and question order, source, corpus, index, checkpoints, dependencies, and hardware for all compared methods. Report retrieval depth, run count, stopping rule, final-context selector, and answer-generation settings with results.
+
+Do not publish model weights, private paths, credentials, raw answer traces, or question-level experiment outputs.

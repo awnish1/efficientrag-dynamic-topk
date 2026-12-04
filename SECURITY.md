@@ -1,3 +1,3 @@
 # Security
 
-Do not commit API keys, credentials, private Drive paths, model checkpoints, or raw local experiment traces. Report security issues privately to the repository maintainer once a public repository is created.
+Do not commit credentials, API keys, private storage paths, model checkpoints, or raw local experiment traces. Report suspected security issues to the repository maintainer through a private channel rather than a public issue.

@@ -1,42 +1,51 @@
-# EfficientRAG Dynamic Top-K
+# Query-Adaptive EfficientRAG: Dynamic Top-K Retrieval
 
-A query-adaptive retrieval-depth extension for an existing EfficientRAG pipeline. It selects an initial K from question features and updates K between retrieval hops using the pipeline’s existing CONTINUE labels and extracted evidence. The current policy levels are 5, 10, and 15.
+## Research summary
 
-## Scope
+This project evaluates a query-adaptive retrieval-depth controller for multi-hop question answering. The controller selects an initial retrieval depth from query features and updates the depth between retrieval hops using evidence from the existing CONTINUE decisions.
 
-This repository contains the extension and integration tools, not the upstream EfficientRAG project, model weights, datasets, embeddings, FAISS indexes, or private experiment outputs. It expects a separately obtained compatible EfficientRAG checkout and its required resources. Cite and follow the upstream project’s license and instructions when using that code.
+On a local 100-question HotpotQA subset, Dynamic Top-K reduced mean retrieval entries from 39.40 to 32.65 per question versus fixed K=10 (−17.1%). Final-context gold recall was 93.5% versus 93.0%; answer exact match was 59.0% versus 57.0%, and token F1 was 68.77 versus 67.85. These are preliminary single-run results; statistical significance and independence of the subset from development are unestablished.
 
-The included aggregate results cover a local 100-question HotpotQA subset over 991 passages. Fixed K=5 and K=15 each have one retrieval run. Answer EM/F1 were evaluated only for fixed K=10 and full dynamic retrieval. The original subset’s independence from earlier model development is not established. The final context comparison uses an explicitly new first-occurrence passage-ID deduplication variant capped at ten; equivalence to any lost historical selector is not claimed. See `RESULTS.md`.
+![Fixed K=10 and Dynamic Top-K comparison](figures/dynamic_topk_comparison.png)
 
-## Contents
+**Figure 1.** Retrieval volume and quality on the 100-question subset. Final-context recall uses the first-occurrence passage-ID deduplication selector capped at ten documents. Each method has one retrieval run.
 
-- `src/efficient_rag/dynamic_topk.py`: deterministic query analyzer and evidence controller.
-- `prepare_copy.py`: guarded isolated integration into a compatible source checkout.
-- `run_retrieval.py`: retrieval runner with provenance manifests and validation.
-- `compare_results.py`: raw retrieval and final-context metrics.
-- `context_variants.py`: explicitly named first-occurrence ID deduplication/max-10 selector.
-- `scripts/run_fixed_depth_controls_colab.py`: additional fixed-depth controls for an existing validated Colab session.
-- `tests/` and `synthetic_smoke.py`: synthetic logic checks; these are not benchmark evidence.
-- `results/aggregate_results.csv`: aggregate-only measurements; no question-level traces or passages.
+## Method
 
-## Policy summary
+The query analyzer maps question features to K ∈ {5, 10, 15}. The evidence controller updates K for the next hop from distinct continuing passage IDs, newly useful evidence, and extracted lexical evidence. The existing Filter stopping decision and four-hop ceiling are preserved. Policy thresholds are configurable in policy.json and are heuristic rather than calibrated confidence estimates.
 
-The query analyzer scores question length, capitalized-span count, comparison markers, bridge markers, and multi-fact markers. It maps the resulting score to K=5, 10, or 15. At each hop, the controller examines distinct continuing passage IDs, newly useful IDs, and distinct extracted words. Strong new evidence lowers the next K; moderate new evidence keeps it; weak continuing evidence raises it. The original Filter stopping rule and four-hop ceiling remain in place. All thresholds are configurable in `policy.json`. They are engineering heuristics, not calibrated confidence estimates.
+## Primary comparison
 
-## Use in Colab
+| System | Mean entries/question ↓ | Raw gold recall (%) | Final-context gold recall (%) | Answer EM (%) | Token F1 (%) |
+|---|---:|---:|---:|---:|---:|
+| EfficientRAG, fixed K=10 | 39.40 | 98.5 | 93.0 | 57.0 | 67.85 |
+| Dynamic Top-K | 32.65 | 97.5 | 93.5 | 59.0 | 68.77 |
 
-1. Place this package in a Colab session with the required compatible EfficientRAG checkout, corpus, index, evaluation data, checkpoints, and dependencies already available.
-2. Read `COLAB_SETUP.md` and confirm all input paths and hashes before running.
-3. Run `prepare_copy.py` to integrate into a new isolated source directory. Do not point it at the only copy of a working checkout.
-4. Run a small smoke comparison, inspect its manifest and outputs, then run the full evaluation into a fresh output directory.
-5. Compare against a fixed-K run using the same inputs, checkpoints, source, packages, and GPU.
+Additional fixed-depth and ablation results, metric definitions, and evaluation limitations are reported in [RESULTS.md](RESULTS.md).
 
-The control script expects the existing notebook variables `RUNS`, `COMMON`, `PACKAGE`, and `ISOLATED`. It uses new timestamped output paths. It does not contain Drive account paths.
+## Contributions
+
+- Query-feature analyzer for initial retrieval-depth selection.
+- Evidence-driven controller for per-hop retrieval-depth updates.
+- Isolated integration and provenance-aware evaluation tools for an existing EfficientRAG checkout.
+- Fixed-depth and component ablations on a 100-question evaluation subset.
+
+## Repository contents
+
+- src/efficient_rag/dynamic_topk.py — query analyzer and evidence controller.
+- prepare_copy.py and run_retrieval.py — guarded integration and retrieval evaluation.
+- compare_results.py and context_variants.py — aggregate metrics and the explicitly identified final-context selector.
+- scripts/plot_aggregate_results.py — reproducible generation of the PNG and PDF comparison figure.
+- results/aggregate_results.csv — aggregate metrics only; no question-level traces or passages.
+
+## Reproducibility
+
+This repository contains the extension and evaluation utilities. It does not include the upstream EfficientRAG source, datasets, indexes, checkpoints, or private experiment outputs. A compatible upstream checkout and its required resources must be obtained separately. The Colab integration assumptions and evaluation controls are summarized in [COLAB_SETUP.md](COLAB_SETUP.md).
 
 ## Limitations
 
-The K=5 and K=15 controls are single runs, so do not compare their latency to the three-repeat timing summary for K=10/dynamic. No answer-generation results are reported for K=5/K=15. The evaluation is small and does not establish statistical significance or generalization. Dynamic K can request more total passages than fixed K=10 because its maximum is 15 at each hop; the maximum passage budget is not matched.
+The evaluation uses a local 100-question subset and does not establish statistical significance or generalization. The subset's independence from development is unknown. Fixed K=5 and K=15 are single-run controls and have no answer-generation scores. Dynamic Top-K can retrieve up to 15 passages per hop, so its passage budget is not matched to fixed K=10. The final-context selector is a newly identified variant; equivalence to a historical selector has not been validated.
 
-## License and upstream attribution
+## License
 
-The extension package’s prior archive contains a license notice whose copyright attribution does not identify this project’s author. This GitHub snapshot therefore does not assign a new license. Review the upstream EfficientRAG license and choose an appropriate license for original extension code before making the repository public. See `LICENSING.md`.
+No license is assigned in this snapshot pending authorship and provenance review. See [LICENSING.md](LICENSING.md).
