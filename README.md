@@ -21,6 +21,8 @@ The query analyzer maps question features to K ∈ {5, 10, 15}. The evidence con
 | EfficientRAG, fixed K=10 | 39.40 | 98.5 | 93.0 | 57.0 | 67.85 |
 | Dynamic Top-K | 32.65 | 97.5 | 93.5 | 59.0 | 68.77 |
 
+Across three repeated retrieval runs, mean retrieval time was 164.32 ± 1.78 s for fixed K=10 and 138.70 ± 0.48 s for Dynamic Top-K (15.6% lower). Manuscript-reported generator prompt tokens were 128,537 and 123,163, respectively (4.18% lower); generation-time speedup is not claimed.
+
 Additional fixed-depth and ablation results, metric definitions, and evaluation limitations are reported in [RESULTS.md](RESULTS.md).
 
 ## Contributions
@@ -42,36 +44,12 @@ Additional fixed-depth and ablation results, metric definitions, and evaluation 
 
 This repository contains the extension and evaluation utilities. It does not include the upstream EfficientRAG source, datasets, indexes, checkpoints, or private experiment outputs. A compatible upstream checkout and its required resources must be obtained separately. The Colab integration assumptions and evaluation controls are summarized in [COLAB_SETUP.md](COLAB_SETUP.md).
 
+The unit tests use a synthetic source fixture and validate policy and integration behavior; they do not reproduce benchmark metrics or validate a full upstream checkout. Run them with python3 -m unittest discover -s tests -v.
+
 ## Limitations
 
-The evaluation uses a local 100-question subset and does not establish statistical significance or generalization. The subset's independence from development is unknown. Fixed K=5 and K=15 are single-run controls and have no answer-generation scores. Dynamic Top-K can retrieve up to 15 passages per hop, so its passage budget is not matched to fixed K=10. The final-context selector is a newly identified variant; equivalence to a historical selector has not been validated.
+The evaluation uses a local 100-question subset and does not establish statistical significance or generalization. The subset's independence from development is unknown. Fixed K=5 and K=15 are single-run controls; their answer-score values are unverified and excluded from aggregate results because source traces are unavailable. Dynamic Top-K can retrieve up to 15 passages per hop, so its passage budget is not matched to fixed K=10. The final-context selector is a newly identified variant; equivalence to a historical selector has not been validated.
 
 ## License
 
 No license is assigned in this snapshot pending authorship and provenance review. See [LICENSING.md](LICENSING.md).
-
-
-## Research Results
-
-Evaluated on 100 HotpotQA questions over 991 passages.
-
-| Metric | Fixed K=10 | Dynamic Top-K |
-|---|---:|---:|
-| Retrieved entries/query | 39.40 | 32.65 |
-| Retrieval time | 164.32 s | 138.70 s |
-| Exact Match | 57.00% | 59.00% |
-| Token F1 | 67.85% | 68.77% |
-| Final-context recall | 93.00% | 93.50% |
-| Raw gold recall | 98.50% | 97.50% |
-
-- **17.1% fewer retrieved passage entries**
-- **15.6% lower mean retrieval execution time**
-- **4.18% fewer generator prompt tokens**
-
-Retrieval timing is averaged over three repeated runs per
-main method. It excludes model loading and answer generation.
-
-These are local evaluation results, not a full HotpotQA
-benchmark or statistically established accuracy gains.
-
-See [Detailed Results](RESULTS.md).

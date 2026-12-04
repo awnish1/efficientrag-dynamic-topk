@@ -1,6 +1,5 @@
 import ast
 import copy
-import importlib.util
 import json
 from pathlib import Path
 import sys
@@ -17,7 +16,7 @@ from compare_results import summarize,pair_rows,selected_context
 from run_retrieval import strip_added
 from context_variants import first_occurrence_max10,recovered_nonterminate
 
-ORIGINAL=(ROOT/'reference/efficientrag_retrieve.original.py').read_text()
+ORIGINAL=(ROOT/'tests/fixtures/efficientrag_source_fixture.py').read_text()
 
 
 def loop(source, labeler=None, filter_fn=None):
@@ -82,7 +81,7 @@ class TestDynamic(unittest.TestCase):
             self.assertIn(next_k(k,strong,c)[0],c.levels);self.assertIn(next_k(k,weak,c)[0],c.levels)
         with self.assertRaises(ValueError):next_k(7,strong,c)
 
-    def test_fixed_exact_trace(self):
+    def test_fixed_policy_preserves_fixture_trace(self):
         for k in [5,10,15]:
             a,b=FakeRetriever(),FakeRetriever()
             before=list(loop(ORIGINAL)(None,None,a,None,[sample()],top_k=k))
@@ -156,9 +155,10 @@ class TestDynamic(unittest.TestCase):
         # Text equality does not collapse distinct IDs in this explicitly ID-based variant.
         equal_text={'0':{'docs':[dict(d,text='same') for d in docs[:2]]}}
         self.assertEqual(len(first_occurrence_max10(equal_text)),2)
-        spec=importlib.util.spec_from_file_location('recovered_qa',ROOT/'reference/ollama_efficientrag_qa.py')
-        recovered=importlib.util.module_from_spec(spec);spec.loader.exec_module(recovered)
-        self.assertEqual(recovered.selected_documents(r),recovered_nonterminate(r))
+        recovered=recovered_nonterminate(r)
+        self.assertEqual(recovered[0]['id'],'0')
+        self.assertEqual(recovered[8]['id'],'1')
+        self.assertEqual(len(recovered),20)
 
     def test_alignment_and_selector_validation(self):
         r={'query':'q','answer':'a','oracle':['a'],'0':{'query':'q','docs':[{'id':'a','text':'A','label':'<CONTINUE>'}]}}

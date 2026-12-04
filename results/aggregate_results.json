@@ -13,8 +13,8 @@
       "questions_any_gold_retained": 97,
       "average_retrieval_entries": 18.75,
       "average_rounds": 3.75,
-      "answer_em": 54.0,
-      "answer_token_f1": 66.65,
+      "answer_em": null,
+      "answer_token_f1": null,
       "retrieval_runs": 1
     },
     {
@@ -45,8 +45,8 @@
       "questions_any_gold_retained": 98,
       "average_retrieval_entries": 59.55,
       "average_rounds": 3.97,
-      "answer_em": 55.0,
-      "answer_token_f1": 63.43,
+      "answer_em": null,
+      "answer_token_f1": null,
       "retrieval_runs": 1
     },
     {
@@ -102,7 +102,8 @@
     "K=5 and K=15 each have one retrieval run.",
     "The sample selection independence from earlier development is not established.",
     "The max-10 context selector is a newly specified variant; historical equivalence is not assumed.",
-    "Answer metrics are unavailable for query-only and evidence-only ablations."
+    "Answer metrics are unavailable for query-only and evidence-only ablations.",
+    "K=5 and K=15 answer metrics are unverified and excluded from aggregate answer scores because source traces are unavailable."
   ],
   "repeated_retrieval_timing": {
     "source": "Research manuscript",
@@ -116,5 +117,19 @@
       "sample_sd_seconds": 0.48
     },
     "reduction_percent": 15.6
-  }
+  },
+  "unverified_answer_metrics": [
+    {
+      "method": "fixed_k5",
+      "answer_em": 54.0,
+      "answer_token_f1": 66.65,
+      "status": "unverified_source_trace_unavailable"
+    },
+    {
+      "method": "fixed_k15",
+      "answer_em": 55.0,
+      "answer_token_f1": 63.43,
+      "status": "unverified_source_trace_unavailable"
+    }
+  ]
 }
