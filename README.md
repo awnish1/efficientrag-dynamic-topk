@@ -225,3 +225,19 @@ See [`CITATION.cff`](CITATION.cff) for repository citation metadata.
 - Yang et al., [HotpotQA: A Dataset for Diverse, Explainable Multi-hop Question Answering](https://doi.org/10.18653/v1/D18-1259), EMNLP 2018.
 - Izacard et al., [Unsupervised Dense Information Retrieval with Contrastive Learning](https://arxiv.org/abs/2112.09118).
 - Jeong et al., [Adaptive-RAG: Learning to Adapt Retrieval-Augmented Large Language Models through Question Complexity](https://doi.org/10.18653/v1/2024.naacl-long.389), NAACL 2024.
+
+## Original Experiment Recovery
+
+The original custom-checkpoint experiment was recovered
+and audited on December 5, 2026.
+
+- Original model checkpoints and datasets authenticated.
+- Historical retrieval results and ablations verified.
+- 17.13% reduction in retrieved entries.
+- 15.59% reduction in mean retrieval runtime.
+- Reconstructed FAISS index achieved 99.9043% mean
+  passage overlap across 383 historical retrieval rounds.
+- Historical Table I answer predictions remain unavailable.
+
+See [Original Experiment Recovery](ORIGINAL_RECOVERY.md)
+for detailed evidence, artifact hashes and limitations.

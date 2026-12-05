@@ -1,0 +1,82 @@
+{
+  "historical_experiment_date": "2026-11-11",
+  "recovery_date": "2026-12-05",
+  "questions": 100,
+  "corpus_passages": 991,
+  "gold_document_instances": 200,
+  "historical_artifact_hashes": {
+    "labeler_weights": "df400969e337db0533721c5949a1152ae22d282e1512b49bb8df3ba3af585026",
+    "filter_weights": "e8ddd046e88108e67acc3c725b9c4e2677f2a6a7f5020adc805bc0c179b2aac8",
+    "labeler_config": "6b1da0ff0bff14764c71dcd657a6c33ed4ebf71e17adcdac298e98df57babe17",
+    "filter_config": "4e86e8a9bc6127bc9bbb8144fc5e6566f3cec353260b8e4540731d0aa3f78272",
+    "corpus": "cb259b81b1812f48979d8bc09c5ebeb9218e7df8f8fb023cc729ea9e8dd14233",
+    "evaluation": "1eaf76190130d97651315aa125cb901b17f57d2a424e4b8cbeab36cbeabfe32e",
+    "retrieval_source": "d900edd027659c3da548b0dd2394fedffd52db9bf14e0fcadd1b38d0c975acc8",
+    "dynamic_topk_source": "566ffb46b041d6c04e035ab395447658c5975598dd37e7f21010b4878e9a92f4",
+    "dynamic_retrieval_output": "c77ae53514858f1bb74b322deaf5530bfe7725fba5988b97bf96235043232ffb",
+    "fixed_k10_comparison_input": "ab2c78f7ecd92b754ffd20b730a31c46e7e9376366f07e1e8fe0ee38c7480060",
+    "context_selector": "3304e6491e865eef3757c0206fd7bb86981354dd4a5927cfd67c52c439dc83f6",
+    "index_metadata": "bdbb45cb2d84e664b21e887c3b13c942f60ecfd194621021c7323b90469d7eaf"
+  },
+  "authenticated_full_manifest_runs": 11,
+  "authenticated_smoke_runs": 1,
+  "context_selection_matches": {
+    "Fixed K=5": 100,
+    "Fixed K=10": 100,
+    "Fixed K=15": 100,
+    "Query-only": 100,
+    "Evidence-only": 100,
+    "Dynamic Top-K": 100
+  },
+  "timing": {
+    "fixed_mean_seconds": 164.3248121066666,
+    "fixed_sample_sd": 1.7774056066635984,
+    "dynamic_mean_seconds": 138.7012504676668,
+    "dynamic_sample_sd": 0.4774201251419991,
+    "runtime_reduction_pct": 15.593239578674844,
+    "retrieval_entries_reduction_pct": 17.131979695431475
+  },
+  "faiss_reconstruction": {
+    "original_index_sha256": "900744a7b32275e09462f7f279a2da2feb2ff67c2327816b2b2e0f3752fde918",
+    "reconstructed_index_sha256": "a768149ad8681d6ea187d12a561030db522c7754b82894cf7436ef970e3f74c8",
+    "index_byte_identical": false,
+    "metadata_byte_identical": true,
+    "model": "facebook/contriever-msmarco",
+    "revision": "abe8c1493371369031bcb1e02acb754cf4e162fa",
+    "vectors": 991,
+    "dimensions": 768,
+    "precision": "fp16",
+    "batch_size": 32,
+    "index_type": "Flat",
+    "similarity": "inner_product",
+    "gpu": "Tesla T4",
+    "replayed_rounds": 383,
+    "exact_order_matches": 379,
+    "exact_set_matches": 380,
+    "mean_passage_overlap_pct": 99.9043
+  },
+  "historical_table1_answer_metrics": {
+    "fixed_k10": {
+      "EM": 57,
+      "F1": 67.85
+    },
+    "dynamic": {
+      "EM": 59,
+      "F1": 68.77
+    },
+    "status": "reported_not_independently_verified"
+  },
+  "private_backup": {
+    "files": 320,
+    "size_mib": 1101.83,
+    "sha256": "e61a3a8a3369bcac2622e0b1d762d97e1505744e43b809031498993f176bd402"
+  },
+  "limitations": [
+    "Original FAISS vector index was not recovered.",
+    "Reconstructed index is not byte-identical.",
+    "Replay evaluates saved queries, not the complete pipeline.",
+    "Original Table I answer predictions were not recovered.",
+    "Exact ablation baseline input file is unavailable.",
+    "Private artifacts are not publicly redistributed."
+  ]
+}

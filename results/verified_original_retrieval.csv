@@ -1,0 +1,7 @@
+method,mean_retrieved_entries,raw_gold_recall_pct,final_gold_recall_pct,both_gold_retained_pct,mean_rounds,mean_context_documents
+Fixed K=5,18.75,92,86.5,76,3.75,4.73
+Fixed K=10,39.4,98.5,93,88,3.94,7.76
+Fixed K=15,59.55,99,93.5,89,3.97,9.05
+Query-only,38.2,98,93,87,3.94,7.11
+Evidence-only,32.7,98.5,92.5,87,3.81,7.21
+Dynamic Top-K,32.65,97.5,93.5,88,3.83,7.24
