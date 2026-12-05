@@ -268,3 +268,13 @@ The original Table I answer predictions remain unavailable.
 
 Third-party materials remain subject to their applicable
 licenses and redistribution conditions.
+
+## Research Paper
+
+**Query-Adaptive EfficientRAG: Dynamic Top-K Retrieval for Multi-Hop Question Answering**
+
+[Read the Research Paper (PDF)](paper/Query_Adaptive_EfficientRAG.pdf)
+
+The paper presents the methodology, retrieval experiments,
+ablation studies, fixed-depth comparisons, follow-up
+evaluation and research artifact availability.
