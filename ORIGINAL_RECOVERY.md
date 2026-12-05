@@ -132,8 +132,11 @@ directly interchangeable.
 A private backup containing 320 recovered files was
 integrity-checked and preserved in Google Drive.
 
-Model weights, raw datasets, raw predictions and private
-source snapshots are not redistributed in this repository.
+The verified inference checkpoints, evaluation dataset, retrieval traces and reconstructed index are provided through the separate research artifact repository.
+
+[Research artifacts on Google Drive](https://drive.google.com/drive/folders/1afxAHw_tQGKtV3PGRldQ6zt8YhRAVCV1?usp=sharing)
+
+The complete private backup, training states and sensitive source configurations remain restricted. Historical Table I answer predictions were not recovered.
 
 ## Verification records
 

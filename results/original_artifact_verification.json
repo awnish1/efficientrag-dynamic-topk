@@ -77,6 +77,19 @@
     "Replay evaluates saved queries, not the complete pipeline.",
     "Original Table I answer predictions were not recovered.",
     "Exact ablation baseline input file is unavailable.",
-    "Private artifacts are not publicly redistributed."
-  ]
+    "The complete private backup is not redistributed. Selected research artifacts are linked separately."
+  ],
+  "artifact_repository": {
+    "provider": "Google Drive",
+    "url": "https://drive.google.com/drive/folders/1afxAHw_tQGKtV3PGRldQ6zt8YhRAVCV1?usp=sharing",
+    "payload_files": 43,
+    "size_mib": 1129.57,
+    "all_payload_checksums_passed": true,
+    "contains_original_checkpoints": true,
+    "contains_original_dataset": true,
+    "contains_original_retrieval_outputs": true,
+    "contains_reconstructed_faiss_index": true,
+    "contains_original_table1_predictions": false,
+    "anonymous_access_independently_verified": false
+  }
 }

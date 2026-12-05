@@ -241,3 +241,30 @@ and audited on December 5, 2026.
 
 See [Original Experiment Recovery](ORIGINAL_RECOVERY.md)
 for detailed evidence, artifact hashes and limitations.
+
+## Research Artifact Availability
+
+[Access the research artifacts on Google Drive](https://drive.google.com/drive/folders/1afxAHw_tQGKtV3PGRldQ6zt8YhRAVCV1?usp=sharing)
+
+The accompanying artifact repository contains 43 verified
+payload files, including:
+
+- Original DeBERTa-v3-small Labeler checkpoint-8000.
+- Original Filter checkpoint-500.
+- Model configurations and tokenizers.
+- Original 991-passage corpus and 100-question dataset.
+- Fixed K=5, K=10, K=15 and Dynamic Top-K retrieval outputs.
+- Query-only and evidence-only ablation outputs.
+- All six original retrieval timing trials.
+- Final selected contexts.
+- Reconstructed FAISS index and replay verification.
+- Experiment provenance and SHA-256 checksums.
+
+The reconstructed index achieved 99.9043% mean passage
+overlap across 383 historical retrieval rounds.
+It is not byte-identical to the original vector index.
+
+The original Table I answer predictions remain unavailable.
+
+Third-party materials remain subject to their applicable
+licenses and redistribution conditions.
