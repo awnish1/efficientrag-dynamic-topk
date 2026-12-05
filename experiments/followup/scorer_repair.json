@@ -1,0 +1,5 @@
+{
+  "original_scorer": "44ffe76d4faa15a149815c96657311204fdce823097df498cbffb095ecb0229d",
+  "resume_scorer": "68f5d07c4057ba0a16963b82dce12be97fa64d2636d1ba3bac4d1d882ae7bcd0",
+  "policy": "Empty or non-string answer values count as zero EM and F1 for all methods."
+}

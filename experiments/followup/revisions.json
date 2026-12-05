@@ -1,0 +1,7 @@
+{
+  "facebook/contriever-msmarco": "abe8c1493371369031bcb1e02acb754cf4e162fa",
+  "Necent/efficientrag-labeler-mdeberta-v3-base": "d0f8192dbd82b833b2515d0387e29362750cc031",
+  "Necent/efficientrag-filter-mdeberta-v3-base": "df7b3efa5d353f475c5d1d9437d74cc01d1ab000",
+  "microsoft/mdeberta-v3-base": "a0484667b22365f84929a935b5e50a51f71f159d",
+  "hotpotqa/hotpot_qa": "1908d6afbbead072334abe2965f91bd2709910ab"
+}

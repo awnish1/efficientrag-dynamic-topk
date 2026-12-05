@@ -1,0 +1,5 @@
+method,questions,exact_matches,strict_em_pct,token_f1_pct
+fixed_k5,100,45,45.0,54.911904761904765
+fixed_k15,100,56,56.0,65.22857142857143
+fixed_k10,100,53,53.0,63.00079365079366
+dynamic,100,53,53.0,62.29047619047619
